@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>灯港潮汐 · 七轮卡牌对战</title><link rel="stylesheet" href="style.css">
+</head><body><main>
+<header><div class="logo"><b>✦</b> 灯港潮汐 <small> / &nbsp; TIDAL WATCH</small></div>
+<div class="tools"><button id="help">航海手册</button><button id="reset">本局重开</button><button id="new">换航线</button></div></header>
+<section class="board" aria-label="双方灯塔">
+<div class="coast"></div>
+<div class="score" id="mine"></div>
+<div class="score" id="theirs"></div>
+<div id="counter"></div>
+<div id="intent"></div></section>
+<div class="handline"><div><h2>选择出战卡牌</h2><small id="route"></small></div>
+<div class="budget"><span>可用潮能</span><b id="gems"></b><strong id="power"></strong></div></div>
+<div id="deck"></div>
+<section class="action"><div class="forecast"><small id="combo"></small><div id="predict" role="status"></div></div>
+<div class="tools"><button id="undo">撤一步</button><button class="go" id="go">结算回合</button></div></section>
+<details id="journal"><summary>航行记录 <span id="latest"></span></summary><ol id="log"></ol></details>
+<dialog id="guide"><h2>七潮之内，守住灯港</h2><p>雾湾是你的灯塔，沉礁由对手控制。每座灯塔 20 耐久。每回合对方先亮出攻击和护盾，你选好卡牌再一起结算。可以空过。</p>
+<p>每次发四张新牌，潮能回到 3，最多出两张。按点击顺序发动，点已选牌取消。灯鱼只增强紧随其后的普通攻击，穿透和反击不受加成。红钳要求本回合来袭伤害被全部挡住，反击直接扣除耐久。</p>
+<p>先恢复（不超过 20），再扣去各自护盾后的伤害。两个灯塔同时归零算平局。第七回合结束时还有余力，按剩余耐久比胜负。护盾与潮能都不跨回合。</p>
+<p>航线 0000 为教学局。试试先选「灯鱼」再选「鲸落」，再把次序倒过来，对比预判。新航线首次开始前会提示编号，同号航线的手牌与敌方行动固定。</p>
+<p>快捷键 1 至 4 选牌，U 撤一步。确认结算请点按钮。无需联网，不收集任何数据。</p><form method="dialog"><button class="go">回到灯港</button></form></dialog>
+<dialog id="choose"><h2>输入航线编号</h2><p>切换航线会重新开始。0000 为教学局，0001 至 9999 可复玩。</p>
+<form id="routes"><label>编号 <input type="number" id="routeNo" required min="0" max="9999" step="1"></label>
+<div class="tools"><button type="button" id="cancel">取消</button><button type="submit" class="go">开始航线</button></div></form></dialog>
+<dialog id="confirm"><h2>从第一潮重新开始？</h2><p>本局记录会清空，手牌顺序不变。</p>
+<div class="tools"><button id="stay">继续本局</button><button id="again" class="go">确认重开</button></div></dialog>
+<footer><span>雾湾守塔人 &nbsp; / &nbsp; 单人战术牌局</span><span>七轮制 · 本地运行</span></footer>
+</main>
+<script src="../input/tide.js"></script><script src="duel.js"></script><script src="art.js"></script><script src="game.js"></script>
+</body></html>
